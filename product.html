@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery | MAULI CELEBRATIONS</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#7B61FF',
+                            dark: '#6C5CE7',
+                            lavender: '#F3F0FF',
+                            slate: '#1E1B2E',
+                            gold: '#F59E0B',
+                            amberLight: '#FEF3C7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-700 font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- ========================================== -->
+    <!-- 1. STICKY NAVIGATION BAR                   -->
+    <!-- ========================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-lavender shadow-sm h-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <svg class="w-10 h-10" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 28 C48 8, 25 12, 30 28 C33 38, 48 34, 60 28 Z" stroke="#7B61FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M60 28 C72 8, 95 12, 90 28 C87 38, 72 34, 60 28 Z" stroke="#7B61FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="18" y="34" width="84" height="68" rx="14" stroke="#7B61FF" stroke-width="7" fill="white"/>
+                    <path d="M18 68 H102 V88 C102 95.732 95.732 102 88 102 H32 C24.268 102 18 95.732 18 88 V68 Z" fill="#7B61FF"/>
+                    <text x="60" y="65" text-anchor="middle" fill="#7B61FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">MAULI</text>
+                    <text x="60" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">CELEBRATIONS</text>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block font-display font-extrabold text-lg text-brand-slate tracking-tight">MAULI</span>
+                    <span class="block text-[10px] font-bold text-brand-primary tracking-[0.2em] uppercase">Celebrations</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-slate">
+                <a href="index.html" class="hover:text-brand-primary transition-colors">Home</a>
+                <a href="product.html" class="hover:text-brand-primary transition-colors">Gallery</a>
+                <a href="about.html" class="hover:text-brand-primary transition-colors">About</a>
+                <a href="contact.html" class="px-5 py-2.5 rounded-full bg-brand-primary text-white hover:bg-brand-dark shadow-md shadow-brand-primary/20 transition-all">Contact Us</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-brand-primary text-white hover:bg-brand-dark transition-colors shadow-sm">
+                <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-lavender shadow-lg px-4 py-4 space-y-2">
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-slate hover:bg-brand-lavender hover:text-brand-primary">Home</a>
+            <a href="about.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-slate hover:bg-brand-lavender hover:text-brand-primary">About</a>
+            <a href="products.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-primary bg-brand-lavender/60">Products</a>
+            <a href="index.html#case-studies" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-slate hover:bg-brand-lavender hover:text-brand-primary">Case Studies</a>
+            <a href="index.html#testimonials" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-slate hover:bg-brand-lavender hover:text-brand-primary">Testimonials</a>
+            <a href="contact.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary text-center mt-2">Order Now</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO BANNER WITH LAYERED WAVE           -->
+    <!-- ========================================== -->
+    <section class="relative pt-32 pb-24 sm:pb-28 bg-brand-primary text-white text-center px-4 overflow-hidden">
+        <div class="max-w-3xl mx-auto">
+            <p class="text-sm sm:text-base font-semibold text-brand-lavender mb-2 tracking-wide">Our Amazing</p>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl">Product Gallery</h1>
+            <div class="w-24 h-1 bg-white/75 rounded-full mx-auto mt-6"></div>
+        </div>
+        <!-- Layered Decorative Wave Divider -->
+        <div class="absolute inset-x-0 bottom-0 leading-none pointer-events-none">
+            <svg class="w-full h-12 sm:h-16" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="rgba(255,255,255,0.28)" d="M0,40L80,52C160,64,320,88,480,82C640,76,800,40,960,34C1120,28,1280,52,1360,64L1440,76L1440,120L0,120Z"></path>
+                <path fill="rgba(255,255,255,0.55)" d="M0,64L80,56C160,48,320,32,480,44C640,56,800,96,960,92C1120,88,1280,40,1360,24L1440,8L1440,120L0,120Z"></path>
+                <path fill="#FFFFFF" d="M0,78L90,68C180,58,360,38,540,48C720,58,900,98,1080,96C1260,94,1350,52,1440,34L1440,120L0,120Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. QUICK CATEGORY FILTER BAR               -->
+    <!-- ========================================== -->
+    <div class="bg-white pt-8 pb-2 px-4">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-primary text-white shadow-md shadow-brand-primary/25 transition-all">All Hampers</button>
+            <button data-filter="occasional" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-lavender text-brand-slate hover:bg-brand-primary/15 transition-all">Occasional</button>
+            <button data-filter="corporate" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-lavender text-brand-slate hover:bg-brand-primary/15 transition-all">Corporate</button>
+            <button data-filter="wedding" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-lavender text-brand-slate hover:bg-brand-primary/15 transition-all">Wedding</button>
+            <button data-filter="personalized" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-lavender text-brand-slate hover:bg-brand-primary/15 transition-all">Personalized</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. PRODUCT CATALOG SECTIONS                -->
+    <!-- ========================================== -->
+    <main class="flex-1">
+
+        <!-- Category 1: Occasional Hampers -->
+        <section data-section="occasional" class="catalog-section py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-primary text-center mb-10">Occasional Hampers</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden bg-brand-lavender/30">
+                            <img src="web-01.jpg.jpeg" alt="Eco Welcome Hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/F3F0FF/7B61FF?text=Festive+Box'">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Festive Celebration Box</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden bg-brand-lavender/30">
+                            <img src="web-02.jpg.jpeg" alt="Women's Day & Client Hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/F3F0FF/7B61FF?text=Womens+Day'">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Women's Day Special</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden bg-brand-lavender/30">
+                            <img src="web-03.jpg.jpeg" alt="Milestone Gift Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/F3F0FF/7B61FF?text=Birthday+Hamper'">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Birthday &amp; Milestone Set</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden bg-brand-lavender/30">
+                            <img src="https://placehold.co/400x400/F3F0FF/7B61FF?text=Baby+Shower+Hamper" alt="Mom-to-be & Baby Shower Hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Welcome Baby &amp; Floral</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 2: Corporate Hampers -->
+        <section data-section="corporate" class="catalog-section py-12 sm:py-16 bg-brand-lavender/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-primary text-center mb-10">Corporate Hampers</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="web-02.jpg (1).jpeg" alt="Employee Welcome Kit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/F3F0FF/7B61FF?text=Employee+Kit'">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Employee Welcome Kit</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="web-03.jpg (1).jpeg" alt="Executive Desk Hamper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/F3F0FF/7B61FF?text=Executive+Set'">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Executive Desk Hamper</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/1E1B2E/FFFFFF?text=Branded+Tech+Kit" alt="Branded Apparel & Bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Branded Apparel &amp; Bag</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/7B61FF/FFFFFF?text=Diwali+Corporate" alt="Diwali & Festive Bulk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Diwali &amp; Festive Bulk</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 3: Wedding Hampers -->
+        <section data-section="wedding" class="catalog-section py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-primary text-center mb-10">Wedding Hampers</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/FEF3C7/92400E?text=Wedding+Trousseau" alt="Trousseau Packing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Trousseau Packing</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/FEF3C7/92400E?text=Invitation+Box" alt="Royal Invitation Box" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Royal Invitation Box</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/FCE7F3/9D174D?text=Room+Welcome" alt="Room Welcome Basket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Room Welcome Basket</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/FCE7F3/9D174D?text=Engagement+Platter" alt="Engagement Platters" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Engagement Platters</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 4: Personalized Hampers -->
+        <section data-section="personalized" class="catalog-section py-12 sm:py-16 bg-brand-lavender/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-primary text-center mb-10">Personalized Hampers</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/1E1B2E/F59E0B?text=Vegan+Leather+Set" alt="Vegan Leather Combo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Vegan Leather Combo</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/F3F0FF/7B61FF?text=Luggage+Tags" alt="Travel Luggage Tags" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Travel Luggage Tags</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/F3F0FF/7B61FF?text=Embossed+Diary" alt="Embossed Diaries & Pens" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Embossed Diaries &amp; Pens</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                    <div class="group rounded-2xl overflow-hidden bg-white border border-brand-primary/10 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://placehold.co/400x400/1E1B2E/FFFFFF?text=Custom+Keychains" alt="Custom Logo Keychains" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3.5 sm:p-4 text-center flex-1 flex flex-col justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-brand-slate">Custom Logo Keychains</p>
+                            <a href="contact.html" class="text-xs font-semibold text-brand-primary hover:underline">Enquire Now →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Order CTA -->
+        <section class="py-14 bg-white">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <div class="bg-brand-primary text-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-brand-primary/20">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">Need a Custom Hamper?</h2>
+                    <p class="text-brand-lavender/90 text-sm sm:text-base mb-6">Tell us your budget, quantity, and occasion—we'll curate the perfect gift box with Pan-India delivery.</p>
+                    <a href="contact.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-brand-slate font-bold text-sm hover:bg-brand-lavender shadow-md transition-all">
+                        Request a Quote
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 5. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="bg-brand-slate text-white pt-12 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>© 2026 Mauli Celebrations. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="about.html" class="hover:text-white transition-colors">About</a>
+                <a href="products.html" class="hover:text-white transition-colors">Products</a>
+                <a href="contact.html" class="hover:text-white transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Floating WhatsApp Button -->
+    <a href="https://wa.me/918108492172?text=Hi%20Mauli%20Celebrations!%20I%20would%20like%20to%20enquire%20about%20your%20gift%20hampers."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        if (mobileBtn && mobileMenu && menuIcon && closeIcon) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+        }
+
+        // Category filter buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const sections = document.querySelectorAll('.catalog-section');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-primary', 'text-white', 'shadow-md', 'shadow-brand-primary/25');
+                    b.classList.add('bg-brand-lavender', 'text-brand-slate');
+                });
+                btn.classList.add('bg-brand-primary', 'text-white', 'shadow-md', 'shadow-brand-primary/25');
+                btn.classList.remove('bg-brand-lavender', 'text-brand-slate');
+
+                sections.forEach(sec => {
+                    if (filter === 'all' || sec.getAttribute('data-section') === filter) {
+                        sec.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
