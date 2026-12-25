@@ -54,6 +54,23 @@
         .animate-marquee:hover {
             animation-play-state: paused;
         }
+        #mobile-slider {
+            display: block;
+        }
+
+            #desktop-slider {
+            display: none;
+            }
+
+            @media (min-width: 768px) {
+            #mobile-slider {
+                display: none;
+            }
+
+            #desktop-slider {
+                display: block;
+            }
+            }
     </style>
 </head>
 <body class="bg-white text-slate-700 font-sans antialiased overflow-x-hidden">
@@ -105,7 +122,7 @@
     <!-- ========================================== -->
     <!-- 2. HERO IMAGE SLIDER (BELOW MENU)          -->
     <!-- ========================================== -->
-    <section id="home" class="pt-20 bg-brand-slate">
+    <section id="desktop-slider" class="pt-20 bg-brand-slate">
         <div id="hero-slider" class="relative w-full h-[360px] sm:h-[460px] md:h-[540px] lg:h-[600px] overflow-hidden select-none group">
             <!-- Slide 1: web-01.jpg.jpeg -->
             <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10 bg-[#F9D66B]">
@@ -122,6 +139,80 @@
             <!-- Slide 4: web-04.jpg.jpeg -->
             <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 bg-[#F9D66B]">
                 <img src="assets/images/web4.jpg" alt="Transform your gifting strategy with our bespoke solutions" class="w-full h-full object-cover object-center" onerror="this.style.opacity='0.2'">
+            </div>
+
+            <!-- Subtle bottom gradient for CTA & dot legibility -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/20 to-transparent z-20"></div>
+
+            <!-- Left Arrow -->
+            <button id="slider-prev" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand-slate shadow-lg flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:scale-105">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <!-- Right Arrow -->
+            <button id="slider-next" type="button" aria-label="Next slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-brand-slate shadow-lg flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:scale-105">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Overlay CTAs (Positioned at bottom-center above dots so banner text stays unobstructed) -->
+            <div class="absolute bottom-11 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-3 w-full px-4">
+                <a href="#services" class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand-primary hover:bg-brand-dark shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 whitespace-nowrap">
+                    Explore Hampers
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="#contact" class="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-brand-slate bg-white/95 hover:bg-white shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 whitespace-nowrap">
+                    Request a Quote
+                </a>
+            </div>
+
+            <!-- Dot Indicators -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+                <button type="button" data-slide="0" aria-label="Go to slide 1" class="slider-dot h-2.5 w-7 rounded-full bg-white transition-all"></button>
+                <button type="button" data-slide="1" aria-label="Go to slide 2" class="slider-dot h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                <button type="button" data-slide="2" aria-label="Go to slide 3" class="slider-dot h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+            </div>
+        </div>
+
+        <!-- Trust Badges Bar right below the Slider -->
+        <div class="bg-brand-lavender border-b border-brand-primary/15 py-4 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-brand-primary/20 text-brand-slate shadow-sm">
+                    <svg class="w-4 h-4 text-brand-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    GST Certified
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-brand-primary/20 text-brand-slate shadow-sm">
+                    <svg class="w-4 h-4 text-brand-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    MSME Certified
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-amberLight border border-brand-gold/30 text-amber-800 shadow-sm">
+                    <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                    1% of Profit Donated
+                </span>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- ========================================== -->
+    <!-- 2. HERO IMAGE SLIDER (BELOW MENU)          -->
+    <!-- ========================================== -->
+    <section id="mobile-slider" class="pt-20 bg-brand-slate">
+        <div id="hero-slider" class="relative w-full h-[360px] sm:h-[460px] md:h-[540px] lg:h-[600px] overflow-hidden select-none group">
+            <!-- Slide 1: web-01.jpg.jpeg -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10 bg-[#F9D66B]">
+                <img src="assets/images/w1.png" alt="Discover the Perfect Gift for Every Client and Employee" class="w-full h-full object-cover object-center" onerror="this.style.opacity='0.2'">
+            </div>
+            <!-- Slide 2: web-02.jpg.jpeg -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 bg-[#141414]">
+                <img src="assets/images/w2.png" alt="Perfectly personalized gifts for Every occasion" class="w-full h-full object-cover object-center" onerror="this.style.opacity='0.2'">
+            </div>
+            <!-- Slide 3: web-03.jpg.jpeg -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 bg-[#D92D46]">
+                <img src="assets/images/w3.png" alt="Your vision, our creation — Personalized gifting made easy" class="w-full h-full object-cover object-center" onerror="this.style.opacity='0.2'">
+            </div>
+            <!-- Slide 4: web-04.jpg.jpeg -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 bg-[#F9D66B]">
+                <img src="assets/images/w4.png" alt="Transform your gifting strategy with our bespoke solutions" class="w-full h-full object-cover object-center" onerror="this.style.opacity='0.2'">
             </div>
 
             <!-- Subtle bottom gradient for CTA & dot legibility -->
